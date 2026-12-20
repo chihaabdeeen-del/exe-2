@@ -1,0 +1,43 @@
+{
+  "name": "atlantes",
+  "version": "1.0.0",
+  "description": "برنامج الأطلنطس",
+  "author": "Atlantes",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.atlantes.app",
+    "productName": "Atlantes",
+    "files": [
+      "index.html",
+      "main.js",
+      "package.json",
+      "icon.png"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "الأطلنطس",
+      "artifactName": "Atlantes-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Atlantes-Portable-${version}.${ext}"
+    }
+  }
+}
